@@ -79,9 +79,9 @@ export function PropertyCard({ property, className }: PropertyCardProps) {
             >
                 Details
             </Link>
-            <button className="flex-1 border-2 border-primary text-primary px-4 py-2 rounded-lg font-semibold hover:bg-primary hover:text-white transition-all">
+            {/* <button className="flex-1 border-2 border-primary text-primary px-4 py-2 rounded-lg font-semibold hover:bg-primary hover:text-white transition-all">
                 Quick View
-            </button>
+            </button> */}
         </div>
       </div>
     </div>

@@ -226,7 +226,7 @@ export default async function PropertyDetailsPage({ params }: Props) {
                   </button>
                 </form>
 
-                <div className="mt-8 pt-8 border-t border-gray-100 dark:border-zinc-800 grid grid-cols-2 gap-4">
+                {/* <div className="mt-8 pt-8 border-t border-gray-100 dark:border-zinc-800 grid grid-cols-2 gap-4">
                   <a
                     href={`tel:${property.ownerPhone}`}
                     className="flex flex-col items-center justify-center p-4 bg-gray-50 dark:bg-zinc-950/50 rounded-2xl border border-gray-100 dark:border-zinc-800 hover:border-[#B11226] hover:bg-white dark:hover:bg-zinc-900 transition-all group"
@@ -241,7 +241,7 @@ export default async function PropertyDetailsPage({ params }: Props) {
                     <Mail className="w-6 h-6 text-[#B11226] mb-2 group-hover:scale-110 transition-transform" />
                     <span className="text-xs font-bold text-gray-500 uppercase tracking-tighter">Email agent</span>
                   </a>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>
