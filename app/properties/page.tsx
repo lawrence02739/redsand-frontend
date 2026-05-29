@@ -12,14 +12,16 @@ export default function PropertiesPage() {
   const [priceRange, setPriceRange] = useState<string>('All');
 
   const filteredProperties = properties.filter((property) => {
-    const matchesSearch = property.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         property.city.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesType = typeFilter === 'All' || property.type === typeFilter;
-    
+    const q = searchTerm.toLowerCase();
+    const matchesSearch = property.title.toLowerCase().includes(q) ||
+      property.city.toLowerCase().includes(q);
+    const matchesType = typeFilter === 'All' || property.type?.toLowerCase() === typeFilter.toLowerCase();
+
     let matchesPrice = true;
-    if (priceRange === 'Low') matchesPrice = property.price < 400000;
-    if (priceRange === 'Mid') matchesPrice = property.price >= 400000 && property.price < 700000;
-    if (priceRange === 'High') matchesPrice = property.price >= 700000;
+    const priceNum = parseFloat(String(property.price).replace(/,/g, ''));
+    if (priceRange === 'Low') matchesPrice = priceNum < 400000;
+    if (priceRange === 'Mid') matchesPrice = priceNum >= 400000 && priceNum < 700000;
+    if (priceRange === 'High') matchesPrice = priceNum >= 700000;
 
     return matchesSearch && matchesType && matchesPrice;
   });
@@ -31,7 +33,7 @@ export default function PropertiesPage() {
         <div className="container-custom">
           <h1 className="text-3xl font-extrabold mb-3">Find Your Space</h1>
           <p className="text-sm text-gray-600 dark:text-gray-400 max-w-2xl mb-10">
-            Explore our curated list of exclusive properties across the UAE. Use the filters to find exactly what you're looking for.
+            Explore our curated list of exclusive properties across the IN. Use the filters to find exactly what you're looking for.
           </p>
 
           {/* Search and Filters Bar */}
@@ -46,7 +48,7 @@ export default function PropertiesPage() {
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
-            
+
             <div className="flex flex-col sm:flex-row gap-4">
               <div className="relative group min-w-[150px]">
                 <select
@@ -76,11 +78,6 @@ export default function PropertiesPage() {
                 </select>
                 <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none w-4 h-4" />
               </div>
-
-              <button className="bg-[#B11226] text-white px-6 py-3 rounded-xl font-bold hover:bg-[#8f0e1e] transition-all flex items-center justify-center space-x-2 text-sm">
-                <Filter className="w-4 h-4" />
-                <span>Filter</span>
-              </button>
             </div>
           </div>
         </div>
@@ -118,7 +115,7 @@ export default function PropertiesPage() {
               <p className="text-sm text-gray-500 max-w-md mx-auto">
                 We couldn't find any properties matching your current filters. Try adjusting your search term or filters.
               </p>
-              <button 
+              <button
                 onClick={() => {
                   setSearchTerm('');
                   setTypeFilter('All');

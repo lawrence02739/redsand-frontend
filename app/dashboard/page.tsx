@@ -19,7 +19,7 @@ export default function DashboardPage() {
               <p className="font-bold text-sm">Property Viewing Appointment</p>
               <div className="flex items-center text-xs text-gray-400 mt-1">
                 <Calendar className="w-3 h-3 mr-1" />
-                <span>Dubai, UAE</span>
+                <span>Dubai, IN</span>
               </div>
             </div>
           ))}

@@ -5,9 +5,13 @@
   --color-primary-dark: #8f0e1e;
   --color-secondary: #0A0A0A;
   --color-accent: #B11226;
-  
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+}
+
+html {
+  font-size: 90%;
 }
 
 :root {
@@ -32,11 +36,11 @@ body {
   .btn-primary {
     @apply bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary-dark transition-colors;
   }
-  
+
   .btn-secondary {
     @apply bg-secondary text-white px-6 py-3 rounded-lg font-semibold hover:bg-black/90 transition-colors;
   }
-  
+
   .btn-outline {
     @apply border-2 border-primary text-primary px-6 py-3 rounded-lg font-semibold hover:bg-primary hover:text-white transition-all;
   }

@@ -38,8 +38,8 @@ const mapProperty = (p: RawProperty): Property => ({
   amenities: Array.isArray(p.amenities) ? p.amenities.filter(Boolean) : [],
   images: Array.isArray(p.images)
     ? p.images
-        .map((img: any) => typeof img === 'string' ? img : img.imageUrl)
-        .filter((url: any) => url && typeof url === 'string' && url !== 'string' && (/^https?:\/\//i.test(url) || url.startsWith('/')))
+      .map((img: any) => typeof img === 'string' ? img : img.imageUrl)
+      .filter((url: any) => url && typeof url === 'string' && url !== 'string' && (/^https?:\/\//i.test(url) || url.startsWith('/')))
     : [],
   ownerId: p.ownerId,
   ownerName: p.ownerName?.name || 'Unknown Agent',
@@ -71,11 +71,18 @@ export const propertyService = {
     return mapProperty(data.data);
   },
 
-  getMine: async () => {
-    const res = await apiClient('/properties/mine');
+  getMine: async (queryParams: Record<string, any> = {}) => {
+    const params = new URLSearchParams();
+    Object.entries(queryParams).forEach(([key, value]) => {
+      if (value !== undefined && value !== '') {
+        params.append(key, String(value));
+      }
+    });
+
+    const res = await apiClient(`/properties/mine?${params.toString()}`);
     const data = await res.json();
     if (!data.success) throw new Error(data.message);
-    return data.data.map(mapProperty);
+    return { ...data.data, properties: data.data.properties.map(mapProperty) };
   },
 
   create: async (payload: Partial<Property>) => {
@@ -84,7 +91,7 @@ export const propertyService = {
       description: payload.description,
       price: payload.price,
       city: payload.city,
-      address: payload.address || `${payload.city} - UAE`,
+      address: payload.address || `${payload.city} - IN`,
       propertyType: payload.type,
       bedrooms: payload.bedrooms,
       bathrooms: payload.bathrooms,
@@ -99,7 +106,7 @@ export const propertyService = {
     if (!data.success) throw new Error(data.message);
     return mapProperty(data.data);
   },
-  
+
   delete: async (id: string) => {
     const res = await apiClient(`/properties/${id}`, { method: 'DELETE' });
     const data = await res.json();
@@ -139,7 +146,7 @@ export const propertyService = {
     });
     const data = await res.json();
     if (!data.success) throw new Error(data.message);
-    return data.data; 
+    return data.data;
   }
 };
 
@@ -156,6 +163,21 @@ export const inquiryService = {
     if (!data.success) throw new Error(data.message);
     return data.data;
   },
+
+  getAllMine: async (queryParams: Record<string, any> = {}) => {
+    const params = new URLSearchParams();
+    Object.entries(queryParams).forEach(([key, value]) => {
+      if (value !== undefined && value !== '') {
+        params.append(key, String(value));
+      }
+    });
+
+    const res = await apiClient(`/inquiries/mine?${params.toString()}`);
+    const data = await res.json();
+    if (!data.success) throw new Error(data.message);
+    return data.data;
+  },
+
   submit: async (payload: { propertyId: string, message: string }) => {
     const res = await apiClient('/inquiries', {
       method: 'POST',
@@ -175,13 +197,13 @@ export const authService = {
     });
     const data = await res.json();
     if (!data.success) throw new Error(data.message);
-    
+
     // Store ONLY user in local storage, per requirements, alongside tokens
     const normalizedUser = { ...data.data.user, role: data.data.user.role || 'owner' };
     localStorage.setItem('token', data.data.token);
     localStorage.setItem('refreshToken', data.data.refreshToken);
     localStorage.setItem('user', JSON.stringify(normalizedUser));
-    
+
     return { ...data.data, user: normalizedUser };
   },
 

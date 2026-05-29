@@ -86,7 +86,7 @@ export function DashboardShell({ children, title }: DashboardShellProps) {
 
             <div className="flex items-center gap-3">
               <div className="text-right hidden sm:block">
-                <p className="text-sm font-bold">{user?.name}</p>
+                <p className="text-lg font-bold">{user?.name}</p>
                 <p className="text-[10px] text-gray-400 uppercase font-black">{user?.role}</p>
               </div>
               <div className="w-10 h-10 bg-[#B11226] rounded-xl flex items-center justify-center shadow-lg shadow-red-900/10">
@@ -97,7 +97,7 @@ export function DashboardShell({ children, title }: DashboardShellProps) {
         </header>
 
         {/* Content */}
-        <div className="p-6 md:p-10">
+        <div className="p-3 md:p-5">
           {children}
         </div>
       </main>

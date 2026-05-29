@@ -42,7 +42,7 @@ export function InquiryForm({ propertyId }: { propertyId: string }) {
     <form onSubmit={handleSubmit} className="space-y-4">
       {/* Keeping name/email visual only for demo since submit api only takes message */}
       <div className="space-y-1.5">
-        <label className="text-sm font-bold text-gray-700 dark:text-gray-300 ml-1">Full Name</label>
+        <label className="text-sm font-bold text-gray-700 dark:text-gray-300 ml-1">Full Name <span className="text-[#B11226] ml-0.5">*</span></label>
         <input
           type="text"
           placeholder="Your Name"
@@ -50,7 +50,7 @@ export function InquiryForm({ propertyId }: { propertyId: string }) {
         />
       </div>
       <div className="space-y-1.5">
-        <label className="text-sm font-bold text-gray-700 dark:text-gray-300 ml-1">Email Address</label>
+        <label className="text-sm font-bold text-gray-700 dark:text-gray-300 ml-1">Email Address <span className="text-[#B11226] ml-0.5">*</span></label>
         <input
           type="email"
           placeholder="your@email.com"
@@ -58,7 +58,7 @@ export function InquiryForm({ propertyId }: { propertyId: string }) {
         />
       </div>
       <div className="space-y-1.5">
-        <label className="text-sm font-bold text-gray-700 dark:text-gray-300 ml-1">Message</label>
+        <label className="text-sm font-bold text-gray-700 dark:text-gray-300 ml-1">Message <span className="text-[#B11226] ml-0.5">*</span></label>
         <textarea
           rows={4}
           value={message}

@@ -11,7 +11,7 @@ export default function EditPropertyPage() {
   const router = useRouter();
   const params = useParams();
   const propertyId = params.id as string;
-  
+
   const [form, setForm] = useState({
     title: '',
     description: '',
@@ -45,7 +45,7 @@ export default function EditPropertyPage() {
         description: property.description || '',
         price: property.price ? property.price.toString() : '',
         city: property.city || '',
-        address: property.city || '', 
+        address: property.city || '',
         propertyType: property.type || 'Villa',
         bedrooms: property.bedrooms ? property.bedrooms.toString() : '',
         bathrooms: property.bathrooms ? property.bathrooms.toString() : '',
@@ -67,7 +67,7 @@ export default function EditPropertyPage() {
     setError('');
     try {
       const uploaded = await propertyService.uploadImages(imageFiles);
-      setUploadedIds(uploaded); 
+      setUploadedIds(uploaded);
       setSuccessMsg('Images uploaded successfully!');
       setTimeout(() => setSuccessMsg(''), 3000);
     } catch (err: unknown) {
@@ -87,7 +87,7 @@ export default function EditPropertyPage() {
       setError('Please upload the selected images by clicking "Upload Images" before publishing.');
       return;
     }
-    
+
     setSubmitting(true);
     setError('');
     try {
@@ -129,32 +129,32 @@ export default function EditPropertyPage() {
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="space-y-2 md:col-span-2">
-            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Property Title</label>
+            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Property Title <span className="text-[#B11226] ml-0.5">*</span></label>
             <div className="relative">
               <HomeIcon className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 w-4 h-4" />
               <input type="text" className="w-full pl-10 pr-3 py-3 rounded-xl border bg-gray-50 text-sm" value={form.title} onChange={(e) => handleChange('title', e.target.value)} required />
             </div>
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">City</label>
+            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">City <span className="text-[#B11226] ml-0.5">*</span></label>
             <div className="relative">
               <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 w-4 h-4" />
               <input type="text" className="w-full pl-10 pr-3 py-3 rounded-xl border bg-gray-50 text-sm" value={form.city} onChange={(e) => handleChange('city', e.target.value)} required />
             </div>
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Address</label>
+            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Address <span className="text-[#B11226] ml-0.5">*</span></label>
             <input type="text" className="w-full px-3 py-3 rounded-xl border bg-gray-50 text-sm" value={form.address} onChange={(e) => handleChange('address', e.target.value)} required />
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Price</label>
+            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Price <span className="text-[#B11226] ml-0.5">*</span></label>
             <div className="relative">
               <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 w-4 h-4" />
               <input type="number" className="w-full pl-10 pr-3 py-3 rounded-xl border bg-gray-50 text-sm" value={form.price} onChange={(e) => handleChange('price', e.target.value)} required />
             </div>
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Property Type</label>
+            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Property Type <span className="text-[#B11226] ml-0.5">*</span></label>
             <select className="w-full px-3 py-3 rounded-xl border bg-gray-50 text-sm" value={form.propertyType} onChange={(e) => handleChange('propertyType', e.target.value)}>
               <option>Villa</option>
               <option>Apartment</option>
@@ -163,37 +163,37 @@ export default function EditPropertyPage() {
             </select>
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Bedrooms</label>
+            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Bedrooms <span className="text-[#B11226] ml-0.5">*</span></label>
             <div className="relative">
               <Bed className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 w-4 h-4" />
               <input type="number" className="w-full pl-10 pr-3 py-3 rounded-xl border bg-gray-50 text-sm" value={form.bedrooms} onChange={(e) => handleChange('bedrooms', e.target.value)} required />
             </div>
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Bathrooms</label>
+            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Bathrooms <span className="text-[#B11226] ml-0.5">*</span></label>
             <div className="relative">
               <Bath className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 w-4 h-4" />
               <input type="number" className="w-full pl-10 pr-3 py-3 rounded-xl border bg-gray-50 text-sm" value={form.bathrooms} onChange={(e) => handleChange('bathrooms', e.target.value)} required />
             </div>
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Area (sqft)</label>
+            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Area (sqft) <span className="text-[#B11226] ml-0.5">*</span></label>
             <div className="relative">
               <Maximize className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 w-4 h-4" />
               <input type="number" className="w-full pl-10 pr-3 py-3 rounded-xl border bg-gray-50 text-sm" value={form.areaSqft} onChange={(e) => handleChange('areaSqft', e.target.value)} required />
             </div>
           </div>
           <div className="space-y-2 md:col-span-2">
-            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Description</label>
+            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Description <span className="text-[#B11226] ml-0.5">*</span></label>
             <textarea rows={5} className="w-full p-3 rounded-xl border bg-gray-50 resize-none text-sm" value={form.description} onChange={(e) => handleChange('description', e.target.value)} required />
           </div>
-          
+
           <div className="md:col-span-2">
-            <ImageUploadArea 
-              files={imageFiles} 
+            <ImageUploadArea
+              files={imageFiles}
               onChange={(files) => {
                 setImageFiles(files);
-              }} 
+              }}
               maxFiles={10}
               onUpload={handleUploadImages}
               isUploading={isUploading}
@@ -217,11 +217,11 @@ export default function EditPropertyPage() {
             <span className="font-medium">{successMsg}</span>
           </div>
         )}
-        
+
         <div className="flex justify-end mt-8 border-t border-gray-100 dark:border-zinc-800 pt-8">
-          <button 
-            type="submit" 
-            disabled={submitting} 
+          <button
+            type="submit"
+            disabled={submitting}
             className="bg-[#B11226] text-white px-10 py-4 rounded-2xl font-bold hover:bg-red-700 transition-all shadow-xl shadow-red-900/20"
           >
             {submitting ? 'Updating...' : 'Update Property'}

@@ -83,9 +83,8 @@ export default async function PropertyDetailsPage({ params }: Props) {
           </div>
         ) : (
           <div
-            className={`grid grid-cols-1 gap-4 h-[240px] md:h-[360px] rounded-3xl overflow-hidden shadow-xl ${
-              galleryImages.length >= 2 ? 'md:grid-cols-2' : ''
-            }`}
+            className={`grid grid-cols-1 gap-4 h-[240px]  rounded-3xl overflow-hidden shadow-xl ${galleryImages.length >= 2 ? 'md:grid-cols-2' : ''
+              }`}
           >
             <div className="relative md:col-span-1 md:row-span-2 min-h-[200px]">
               <img
@@ -116,7 +115,7 @@ export default async function PropertyDetailsPage({ params }: Props) {
               <div className="flex flex-wrap items-center gap-4 mb-6">
                 <div className="flex items-center text-gray-500 font-medium">
                   <MapPin className="w-5 h-5 text-[#B11226] mr-2" />
-                  <span>{property.city}, UAE</span>
+                  <span>{property.city}, IN</span>
                 </div>
                 <div className="flex items-center text-gray-500 font-medium border-l border-gray-200 dark:border-zinc-800 pl-4">
                   <Calendar className="w-5 h-5 text-[#B11226] mr-2" />
