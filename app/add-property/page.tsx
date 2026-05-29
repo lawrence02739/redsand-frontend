@@ -2,9 +2,10 @@
 
 import { useState } from 'react';
 import { DashboardShell } from '@/components/layout/DashboardShell';
-import { Home as HomeIcon, MapPin, DollarSign, Bed, Bath, Maximize } from 'lucide-react';
+import { Home as HomeIcon, MapPin, DollarSign, Bed, Bath, Maximize, UploadCloud } from 'lucide-react';
 import { propertyService } from '@/services';
 import { useRouter } from 'next/navigation';
+import { ImageUploadArea } from '@/components/property/ImageUploadArea';
 
 export default function AddPropertyPage() {
   const router = useRouter();
@@ -18,10 +19,29 @@ export default function AddPropertyPage() {
     bedrooms: '',
     bathrooms: '',
     areaSqft: '',
-    images: '',
   });
+  const [imageFiles, setImageFiles] = useState<File[]>([]);
+  const [uploadedIds, setUploadedIds] = useState<string[]>([]);
+  const [isUploading, setIsUploading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
+
+  const handleUploadImages = async () => {
+    if (imageFiles.length === 0) return;
+    setIsUploading(true);
+    setError('');
+    try {
+      const uploaded = await propertyService.uploadImages(imageFiles);
+      setUploadedIds(uploaded);
+      setSuccessMsg('Images uploaded successfully!');
+      setTimeout(() => setSuccessMsg(''), 3000);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to upload images');
+    } finally {
+      setIsUploading(false);
+    }
+  };
 
   const handleChange = (key: string, value: string) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -29,9 +49,15 @@ export default function AddPropertyPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (imageFiles.length > 0 && uploadedIds.length === 0) {
+      setError('Please upload the selected images by clicking "Upload Images" before publishing.');
+      return;
+    }
+    
     setSubmitting(true);
     setError('');
     try {
+
       await propertyService.create({
         title: form.title,
         description: form.description,
@@ -42,10 +68,7 @@ export default function AddPropertyPage() {
         bedrooms: Number(form.bedrooms),
         bathrooms: Number(form.bathrooms),
         area: Number(form.areaSqft),
-        images: form.images
-          .split(',')
-          .map((img) => img.trim())
-          .filter(Boolean),
+        images: uploadedIds,
       });
       router.push('/my-properties');
     } catch (err: unknown) {
@@ -59,37 +82,37 @@ export default function AddPropertyPage() {
     <DashboardShell title="List New Property">
       <form
         onSubmit={handleSubmit}
-        className="max-w-4xl mx-auto space-y-8 pb-20 bg-white dark:bg-zinc-900 rounded-[2.5rem] border border-gray-100 dark:border-zinc-800 shadow-xl p-8 md:p-12"
+        className="max-w-5xl mx-auto space-y-8 pb-20 bg-white dark:bg-zinc-900 rounded-[2.5rem] border border-gray-100 dark:border-zinc-800 shadow-xl p-8 md:p-12"
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="space-y-2 md:col-span-2">
-            <label className="text-sm font-black uppercase text-gray-400 tracking-wider">Property Title</label>
+            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Property Title</label>
             <div className="relative">
-              <HomeIcon className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-300 w-5 h-5" />
-              <input type="text" className="w-full pl-12 pr-4 py-4 rounded-2xl border bg-gray-50" value={form.title} onChange={(e) => handleChange('title', e.target.value)} required />
+              <HomeIcon className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 w-4 h-4" />
+              <input type="text" className="w-full pl-10 pr-3 py-3 rounded-xl border bg-gray-50 text-sm" value={form.title} onChange={(e) => handleChange('title', e.target.value)} required />
             </div>
           </div>
           <div className="space-y-2">
-            <label className="text-sm font-black uppercase text-gray-400 tracking-wider">City</label>
+            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">City</label>
             <div className="relative">
-              <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-300 w-5 h-5" />
-              <input type="text" className="w-full pl-12 pr-4 py-4 rounded-2xl border bg-gray-50" value={form.city} onChange={(e) => handleChange('city', e.target.value)} required />
+              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 w-4 h-4" />
+              <input type="text" className="w-full pl-10 pr-3 py-3 rounded-xl border bg-gray-50 text-sm" value={form.city} onChange={(e) => handleChange('city', e.target.value)} required />
             </div>
           </div>
           <div className="space-y-2">
-            <label className="text-sm font-black uppercase text-gray-400 tracking-wider">Address</label>
-            <input type="text" className="w-full px-4 py-4 rounded-2xl border bg-gray-50" value={form.address} onChange={(e) => handleChange('address', e.target.value)} required />
+            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Address</label>
+            <input type="text" className="w-full px-3 py-3 rounded-xl border bg-gray-50 text-sm" value={form.address} onChange={(e) => handleChange('address', e.target.value)} required />
           </div>
           <div className="space-y-2">
-            <label className="text-sm font-black uppercase text-gray-400 tracking-wider">Price</label>
+            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Price</label>
             <div className="relative">
-              <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-300 w-5 h-5" />
-              <input type="number" className="w-full pl-12 pr-4 py-4 rounded-2xl border bg-gray-50" value={form.price} onChange={(e) => handleChange('price', e.target.value)} required />
+              <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 w-4 h-4" />
+              <input type="number" className="w-full pl-10 pr-3 py-3 rounded-xl border bg-gray-50 text-sm" value={form.price} onChange={(e) => handleChange('price', e.target.value)} required />
             </div>
           </div>
           <div className="space-y-2">
-            <label className="text-sm font-black uppercase text-gray-400 tracking-wider">Property Type</label>
-            <select className="w-full px-4 py-4 rounded-2xl border bg-gray-50" value={form.propertyType} onChange={(e) => handleChange('propertyType', e.target.value)}>
+            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Property Type</label>
+            <select className="w-full px-3 py-3 rounded-xl border bg-gray-50 text-sm" value={form.propertyType} onChange={(e) => handleChange('propertyType', e.target.value)}>
               <option>Villa</option>
               <option>Apartment</option>
               <option>House</option>
@@ -97,39 +120,59 @@ export default function AddPropertyPage() {
             </select>
           </div>
           <div className="space-y-2">
-            <label className="text-sm font-black uppercase text-gray-400 tracking-wider">Bedrooms</label>
+            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Bedrooms</label>
             <div className="relative">
-              <Bed className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-300 w-5 h-5" />
-              <input type="number" className="w-full pl-12 pr-4 py-4 rounded-2xl border bg-gray-50" value={form.bedrooms} onChange={(e) => handleChange('bedrooms', e.target.value)} required />
+              <Bed className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 w-4 h-4" />
+              <input type="number" className="w-full pl-10 pr-3 py-3 rounded-xl border bg-gray-50 text-sm" value={form.bedrooms} onChange={(e) => handleChange('bedrooms', e.target.value)} required />
             </div>
           </div>
           <div className="space-y-2">
-            <label className="text-sm font-black uppercase text-gray-400 tracking-wider">Bathrooms</label>
+            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Bathrooms</label>
             <div className="relative">
-              <Bath className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-300 w-5 h-5" />
-              <input type="number" className="w-full pl-12 pr-4 py-4 rounded-2xl border bg-gray-50" value={form.bathrooms} onChange={(e) => handleChange('bathrooms', e.target.value)} required />
+              <Bath className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 w-4 h-4" />
+              <input type="number" className="w-full pl-10 pr-3 py-3 rounded-xl border bg-gray-50 text-sm" value={form.bathrooms} onChange={(e) => handleChange('bathrooms', e.target.value)} required />
             </div>
           </div>
           <div className="space-y-2">
-            <label className="text-sm font-black uppercase text-gray-400 tracking-wider">Area (sqft)</label>
+            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Area (sqft)</label>
             <div className="relative">
-              <Maximize className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-300 w-5 h-5" />
-              <input type="number" className="w-full pl-12 pr-4 py-4 rounded-2xl border bg-gray-50" value={form.areaSqft} onChange={(e) => handleChange('areaSqft', e.target.value)} required />
+              <Maximize className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 w-4 h-4" />
+              <input type="number" className="w-full pl-10 pr-3 py-3 rounded-xl border bg-gray-50 text-sm" value={form.areaSqft} onChange={(e) => handleChange('areaSqft', e.target.value)} required />
             </div>
           </div>
           <div className="space-y-2 md:col-span-2">
-            <label className="text-sm font-black uppercase text-gray-400 tracking-wider">Description</label>
-            <textarea rows={5} className="w-full p-4 rounded-2xl border bg-gray-50 resize-none" value={form.description} onChange={(e) => handleChange('description', e.target.value)} required />
+            <label className="text-xs font-bold uppercase text-gray-400 tracking-wider">Description</label>
+            <textarea rows={5} className="w-full p-3 rounded-xl border bg-gray-50 resize-none text-sm" value={form.description} onChange={(e) => handleChange('description', e.target.value)} required />
           </div>
-          <div className="space-y-2 md:col-span-2">
-            <label className="text-sm font-black uppercase text-gray-400 tracking-wider">Image URLs (comma separated)</label>
-            <textarea rows={3} className="w-full p-4 rounded-2xl border bg-gray-50 resize-none" value={form.images} onChange={(e) => handleChange('images', e.target.value)} />
+          
+          <div className="md:col-span-2">
+            <ImageUploadArea 
+              files={imageFiles} 
+              onChange={(files) => {
+                setImageFiles(files);
+                setUploadedIds([]); // reset if they change the selection
+              }} 
+              maxFiles={10}
+              onUpload={handleUploadImages}
+              isUploading={isUploading}
+            />
           </div>
         </div>
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        <div className="flex justify-end">
-          <button type="submit" disabled={submitting} className="bg-[#B11226] text-white px-10 py-4 rounded-2xl font-bold hover:bg-red-700 transition-all shadow-xl shadow-red-900/20">
-            {submitting ? 'Publishing...' : 'Publish Listing'}
+        {error && <p className="text-sm text-red-600 text-center">{error}</p>}
+        {successMsg && (
+          <div className="fixed bottom-10 right-10 bg-green-600 text-white px-6 py-3 rounded-xl shadow-2xl flex items-center gap-3 animate-in fade-in slide-in-from-bottom-5">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
+            <span className="font-medium">{successMsg}</span>
+          </div>
+        )}
+        
+        <div className="flex justify-end mt-8 border-t border-gray-100 dark:border-zinc-800 pt-8">
+          <button 
+            type="submit" 
+            disabled={submitting} 
+            className="bg-[#B11226] text-white px-10 py-4 rounded-2xl font-bold hover:bg-red-700 transition-all shadow-xl shadow-red-900/20"
+          >
+            {submitting ? 'Adding...' : 'Add Property'}
           </button>
         </div>
       </form>

@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Bed, Bath, Maximize, MapPin, Calendar, User, Phone, Mail, CheckCircle2, ImageOff } from 'lucide-react';
 import { propertyService } from '@/services';
+import { InquiryForm } from '@/components/property/InquiryForm';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -59,7 +60,7 @@ export default async function PropertyDetailsPage({ params }: Props) {
     <div className="bg-white dark:bg-zinc-950 min-h-screen pb-20">
       <section className="container-custom py-8">
         {galleryImages.length === 0 ? (
-          <div className="relative h-[320px] md:h-[480px] rounded-3xl overflow-hidden shadow-2xl bg-gray-100 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 flex flex-col items-center justify-center gap-4">
+          <div className="relative h-[240px] md:h-[360px] rounded-3xl overflow-hidden shadow-xl bg-gray-100 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 flex flex-col items-center justify-center gap-4">
             <ImageOff className="w-16 h-16 text-gray-400" />
             <p className="text-gray-500 font-medium">No image available</p>
             <div className="absolute top-6 left-6 flex gap-3">
@@ -67,7 +68,7 @@ export default async function PropertyDetailsPage({ params }: Props) {
             </div>
           </div>
         ) : galleryImages.length === 1 ? (
-          <div className="relative h-[320px] md:h-[480px] rounded-3xl overflow-hidden shadow-2xl">
+          <div className="relative h-[240px] md:h-[360px] rounded-3xl overflow-hidden shadow-xl">
             <img
               src={galleryImages[0]}
               alt={property.title}
@@ -82,7 +83,7 @@ export default async function PropertyDetailsPage({ params }: Props) {
           </div>
         ) : (
           <div
-            className={`grid grid-cols-1 gap-4 h-[320px] md:h-[480px] rounded-3xl overflow-hidden shadow-2xl ${
+            className={`grid grid-cols-1 gap-4 h-[240px] md:h-[360px] rounded-3xl overflow-hidden shadow-xl ${
               galleryImages.length >= 2 ? 'md:grid-cols-2' : ''
             }`}
           >
@@ -122,13 +123,13 @@ export default async function PropertyDetailsPage({ params }: Props) {
                   <span>Added on {property.createdAt}</span>
                 </div>
               </div>
-              <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-6 leading-tight">
+              <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-6 leading-tight">
                 {property.title}
               </h1>
               <div className="flex gap-8 py-8 border-y border-gray-100 dark:border-zinc-800">
                 <div className="flex flex-col">
-                  <span className="text-gray-400 text-sm uppercase font-bold tracking-widest mb-1">Price</span>
-                  <span className="text-3xl font-black text-[#B11226]">${property.price.toLocaleString()}</span>
+                  <span className="text-gray-400 text-xs uppercase font-bold tracking-widest mb-1">Price</span>
+                  <span className="text-2xl font-black text-[#B11226]">${property.price.toLocaleString()}</span>
                 </div>
                 <div className="hidden sm:flex items-center gap-6">
                   <div className="flex items-center">
@@ -160,11 +161,17 @@ export default async function PropertyDetailsPage({ params }: Props) {
                   </div>
                 </div>
               </div>
+              <div className="mt-8">
+                <h2 className="text-xl font-bold mb-4">Description</h2>
+                <p className="text-gray-600 dark:text-gray-400 whitespace-pre-line leading-relaxed text-lg">
+                  {property.description}
+                </p>
+              </div>
             </div>
 
             {hasAmenities && (
               <div>
-                <h2 className="text-2xl font-bold mb-6">Amenities</h2>
+                <h2 className="text-xl font-bold mb-6">Amenities</h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-y-4 gap-x-8">
                   {property.amenities.map((amenity: string) => (
                     <div key={amenity} className="flex items-center space-x-3 text-gray-700 dark:text-gray-300">
@@ -193,38 +200,7 @@ export default async function PropertyDetailsPage({ params }: Props) {
                   </div>
                 </div>
 
-                <form className="space-y-4">
-                  <div className="space-y-1.5">
-                    <label className="text-sm font-bold text-gray-700 dark:text-gray-300 ml-1">Full Name</label>
-                    <input
-                      type="text"
-                      placeholder="Your Name"
-                      className="w-full px-4 py-4 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-[#B11226]/50 transition-all"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <label className="text-sm font-bold text-gray-700 dark:text-gray-300 ml-1">Email Address</label>
-                    <input
-                      type="email"
-                      placeholder="your@email.com"
-                      className="w-full px-4 py-4 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-[#B11226]/50 transition-all"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <label className="text-sm font-bold text-gray-700 dark:text-gray-300 ml-1">Message</label>
-                    <textarea
-                      rows={4}
-                      placeholder="I'm interested in this property..."
-                      className="w-full px-4 py-4 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-[#B11226]/50 transition-all resize-none"
-                    ></textarea>
-                  </div>
-                  <button
-                    type="button"
-                    className="w-full bg-[#B11226] hover:bg-[#8f0e1e] text-white py-5 rounded-2xl font-black text-lg shadow-xl shadow-red-900/20 transition-all hover:scale-[1.02] active:scale-[0.98] mt-4"
-                  >
-                    Send Inquiry
-                  </button>
-                </form>
+                <InquiryForm propertyId={property.id} />
 
                 {/* <div className="mt-8 pt-8 border-t border-gray-100 dark:border-zinc-800 grid grid-cols-2 gap-4">
                   <a

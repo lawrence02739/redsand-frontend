@@ -42,9 +42,9 @@ export function Sidebar({ onClose }: SidebarProps) {
     { href: '/add-property', label: 'Add Property', icon: PlusCircle },
   ];
 
-  const bottomLinks = [
-    { href: '/profile', label: 'Profile', icon: User },
-  ];
+  // const bottomLinks = [
+  //   { href: '/profile', label: 'Profile', icon: User },
+  // ];
 
   return (
     <div className="flex flex-col h-full bg-black dark:bg-zinc-900 border-r border-gray-100 dark:border-zinc-800 w-full md:w-64">
@@ -82,7 +82,7 @@ export function Sidebar({ onClose }: SidebarProps) {
 
       <div className="p-4 mt-auto border-t border-gray-100 dark:border-zinc-800">
         <div className="space-y-1">
-          {bottomLinks.map((link) => (
+          {/* {bottomLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -97,7 +97,7 @@ export function Sidebar({ onClose }: SidebarProps) {
               <link.icon className={cn("w-5 h-5", pathname === link.href ? "text-[#B11226]" : "text-gray-400 group-hover:text-[#B11226]")} />
               <span>{link.label}</span>
             </Link>
-          ))}
+          ))} */}
           <button
             onClick={handleLogout}
             className="w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-bold transition-all text-gray-400 hover:text-[#B11226] hover:bg-red-50 dark:hover:bg-red-900/10"

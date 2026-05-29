@@ -12,7 +12,7 @@ type RawProperty = {
   propertyType: string;
   description: string;
   amenities?: string[];
-  images?: Array<{ imageUrl: string }>;
+  images?: Array<{ imageUrl: string } | string>;
   ownerId: string;
   ownerName?: { name?: string; email?: string };
   createdAt?: string;
@@ -38,8 +38,8 @@ const mapProperty = (p: RawProperty): Property => ({
   amenities: Array.isArray(p.amenities) ? p.amenities.filter(Boolean) : [],
   images: Array.isArray(p.images)
     ? p.images
-        .map((img) => img.imageUrl)
-        .filter((url) => url && url !== 'string' && /^https?:\/\//i.test(url))
+        .map((img: any) => typeof img === 'string' ? img : img.imageUrl)
+        .filter((url: any) => url && typeof url === 'string' && url !== 'string' && (/^https?:\/\//i.test(url) || url.startsWith('/')))
     : [],
   ownerId: p.ownerId,
   ownerName: p.ownerName?.name || 'Unknown Agent',
@@ -127,6 +127,19 @@ export const propertyService = {
     const data = await res.json();
     if (!data.success) throw new Error(data.message);
     return mapProperty(data.data);
+  },
+
+  uploadImages: async (files: FileList | File[]) => {
+    const formData = new FormData();
+    Array.from(files).forEach((file) => formData.append('images', file));
+
+    const res = await apiClient('/properties/upload-images', {
+      method: 'POST',
+      body: formData,
+    });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.message);
+    return data.data; 
   }
 };
 

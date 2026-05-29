@@ -114,14 +114,33 @@ api.interceptors.response.use(
 export const apiClient = async (endpoint: string, options: any = {}) => {
   const method = options.method || 'GET';
   const url = endpoint.startsWith('/') ? endpoint.substring(1) : endpoint;
-  const data = options.body ? JSON.parse(options.body) : options.data;
+  
+  let data = options.data;
+  if (options.body) {
+    if (options.body instanceof FormData) {
+      data = options.body;
+    } else if (typeof options.body === 'string') {
+      try {
+        data = JSON.parse(options.body);
+      } catch (e) {
+        data = options.body;
+      }
+    } else {
+      data = options.body;
+    }
+  }
+
+  const requestHeaders = { ...options.headers };
+  if (data instanceof FormData) {
+    requestHeaders['Content-Type'] = 'multipart/form-data';
+  }
 
   try {
     const response = await api({
       url,
       method,
       data,
-      headers: options.headers,
+      headers: requestHeaders,
     });
     
     // Axios returns the data in the 'data' field. 
